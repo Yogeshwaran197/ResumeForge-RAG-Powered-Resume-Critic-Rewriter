@@ -1,4 +1,5 @@
 import os
+import uuid
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
@@ -11,7 +12,7 @@ from psycopg.rows import dict_row
 from typing import TypedDict, Dict
 from pydantic import BaseModel, Field
 from rag import hybrid_search
-from rag import resmu
+
 
 load_dotenv()
 
@@ -300,6 +301,33 @@ agent = graph.compile(
 )
 
 
+if __name__ == "__main__":
+
+    input =  {
+        "resume_text": resume_text,         
+        "current_resume": "",    
+        "search_queries": [],
+        "guidelines": "",           
+        "weaknesses": [],    
+        "rewrite_feedback": "",
+        "rewrite_ok":  False,       
+        "retry_count": 0 ,        
+        "guardrail": False,
+    }
+
+
+    config = {
+        "configurabale" : {
+            "thread_id" : str(uuid.uuid4())
+        }
+    }
+
+    result = agent.invoke(
+        input=input,
+        config=config
+    )
+
+    print(result["current_result"])
 
 
 
